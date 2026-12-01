@@ -42,4 +42,17 @@ docker compose config -q
 docker compose up --build
 ```
 
+PostgreSQL data is stored in the Docker-managed `db_data` volume. The database is
+available to the API on the backend network and is not published to a host port.
+
+For development hot-reload, run the separate override file:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+```
+
+The override mounts the project into the API container and keeps the container's
+`node_modules` in a separate volume. Nodemon restarts the API when `server.js`
+changes.
+
 Do not commit `.env` or `node_modules`.
